@@ -5,6 +5,7 @@
     OpenTaan.DataSubEditor.Core; this project is only the user interface.
   -->
   <PropertyGroup>
+    <OutputType>WinExe</OutputType>
     <AssemblyName>OpenTaanDataSubEditor</AssemblyName>
     <RootNamespace>OpenTaan.DataSubEditor.Editor</RootNamespace>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>

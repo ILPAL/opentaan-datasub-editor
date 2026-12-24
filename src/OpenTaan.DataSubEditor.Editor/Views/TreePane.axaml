@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OpenTaan.DataSubEditor.Editor.ViewModels"
+             xmlns:c="using:OpenTaan.DataSubEditor.Editor.Controls"
+             x:Class="OpenTaan.DataSubEditor.Editor.Views.TreePane"
+             x:DataType="vm:DocumentViewModel">
+
+  <ListBox x:Name="List" Classes="rows" ItemsSource="{Binding Tree.Rows}" Margin="8" AutomationProperties.Name="Records">
+    <ListBox.ItemTemplate>
+      <DataTemplate x:DataType="vm:TreeRowViewModel">
+        <Border Height="28" Padding="4,2" CornerRadius="4" Background="Transparent" Classes.match="{Binding IsMatch}">
+          <Border.Styles>
+            <Style Selector="Border.match">
+              <Setter Property="Background" Value="{StaticResource MatchBrush}" />
+            </Style>
+          </Border.Styles>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Border Width="{Binding Indent}" Margin="0,0,-8,0" />
+            <Panel Width="18" Margin="0,0,-4,0">
+              <Button Classes="icon" Width="18" Height="22" Command="{Binding ToggleCommand}" IsVisible="{Binding HasChildren}" Focusable="False" AutomationProperties.Name="Expand or collapse">
+                <Panel>
+                  <Path Classes="icon" Data="{StaticResource IconChevronDown}" IsVisible="{Binding IsExpanded}" />
+                  <Path Classes="icon" Data="{StaticResource IconChevronRight}" IsVisible="{Binding IsCollapsed}" />
+                </Panel>
+              </Button>
+            </Panel>
+            <TextBlock Classes="mono tag" Text="{Binding Label}" VerticalAlignment="Center" />
+            <TextBlock Classes="mono str" Text="{Binding Title}" IsVisible="{Binding HasTitle}" VerticalAlignment="Center" />
+            <TextBlock Classes="faint small" Text="{Binding CountLabel}" VerticalAlignment="Center" />
+            <c:ChipsText Classes="mono" Chips="{Binding Chips}" NameBrush="{StaticResource PunctuationBrush}" ValueBrush="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" Spacing="5" IsVisible="{Binding IsChanged}" VerticalAlignment="Center">
+              <Ellipse Classes="dot" />
+              <TextBlock Text="edited" FontSize="11.5" Foreground="{StaticResource AttrBrush}" />
+            </StackPanel>
+            <Ellipse Classes="dot" IsVisible="{Binding HasHiddenChanges}" ToolTip.Tip="Something in it is edited" />
+            <Path Classes="icon" Data="{StaticResource IconAlert}" Stroke="{StaticResource ErrorBrush}" IsVisible="{Binding HasError}" ToolTip.Tip="Has an error. See the Problems panel." />
+          </StackPanel>
+        </Border>
+      </DataTemplate>
+    </ListBox.ItemTemplate>
+  </ListBox>
+</UserControl>
