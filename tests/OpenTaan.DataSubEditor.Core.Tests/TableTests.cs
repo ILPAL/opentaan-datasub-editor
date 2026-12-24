@@ -85,7 +85,11 @@ public class TableTests
     {
         foreach (var element in DataSubTables.All.SelectMany(table => Elements(table.Root)))
         {
-            Assert.All(element.Columns.Where(field => field.IsUnknown), field => Assert.StartsWith("The client loads it but never uses it.", field.Hint));
+            Assert.All(element.Columns.Where(field => field.IsUnknown), field =>
+            {
+                Assert.EndsWith("(unused)", field.Label);
+                Assert.StartsWith("The client loads it but never uses it.", field.Hint);
+            });
             Assert.All(element.Summary, name => Assert.NotNull(element.FindField(name)));
             Assert.True(element.IdField is null || element.FindField(element.IdField) is not null);
             Assert.True(element.TitleField is null || element.FindField(element.TitleField) is not null);

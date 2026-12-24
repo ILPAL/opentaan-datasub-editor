@@ -38,8 +38,8 @@ public sealed class FieldDef
         Name = name;
         Type = type;
         IsUnknown = label is null;
-        Label = label ?? $"Field {name["field".Length..]}";
-        Hint = hint ?? (IsUnknown ? "Its meaning is not known. The number is where the client keeps it in the record." : null);
+        Label = label ?? $"Field {name["field".Length..]} (unused)";
+        Hint = hint ?? (IsUnknown ? "The client loads it but never uses it. The number is where it keeps it in the record." : null);
         Default = type == FieldType.Text ? string.Empty : "0";
     }
 
@@ -52,6 +52,7 @@ public sealed class FieldDef
 
     public string? Hint { get; }
 
+    /// <summary>Nothing tells what the field is for: the client loads and saves it and never uses it.</summary>
     public bool IsUnknown { get; }
 
     /// <summary>The value of a new record.</summary>

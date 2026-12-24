@@ -37,7 +37,7 @@ Open the client's `DataSub` folder. Every table opens at once, so a number can s
 - In the table, click a record to select it and click again to edit a cell. Enter goes to the cell below, Tab to the next one, and Escape drops the edit. Click a header to sort; this does not change the order in the file.
 - The panel on the right has every value of the selected record. The magnifier picks an item, colour or card by name, and the link under a value opens what it names.
 - Search in the table also finds names: `ring` finds the shop rows that sell a ring.
-- A field called `Field 1E` is one the client loads and saves but never uses, so nothing tells what it was for. The number is its offset in the client's own record.
+- A field called `Field 1E (unused)` is one the client loads and saves but never uses, so nothing tells what it was for. The number is its offset in the client's own record.
 
 | Keys (Cmd on macOS) | |
 | --- | --- |
