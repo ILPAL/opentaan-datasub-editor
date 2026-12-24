@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/OpenTaan.DataSubEditor.Cli/OpenTaan.DataSubEditor.Cli.csproj" />
     <Project Path="src/OpenTaan.DataSubEditor.Core/OpenTaan.DataSubEditor.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
