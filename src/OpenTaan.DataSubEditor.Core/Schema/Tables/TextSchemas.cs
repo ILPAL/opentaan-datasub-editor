@@ -74,11 +74,11 @@ internal static class ColorSchema
         "Color",
         "Colour",
         U16("id", "Colour id", "Items and bingo rewards name the colour by this id."),
-        U8("field0A", hint: "Its meaning is not known. In the client's table it is 1 on the colours whose resource ends in _cash."),
+        U8("field0A", "Kind", "Which colours of the shop it is among.", choices: [new("0", "Item colour"), new("1", "Skin colour")]),
         Text("name", "Name"),
-        Text("resource", "Resource", "The name of the palette that colours a piece."),
-        U8("field14", hint: "Its meaning is not known. It is 1, 2 or 3 in the client's table."),
-        U8("field15"))
+        Text("resource", "Resource", "The name of the palette that colours a piece. The shop sorts by its first letter, one of r, o, y, g, b, d, v and a, and leaves out any other."),
+        U8("field14", "Finish", "The tab of the shop's colours it is on. Keep it from 1 to 3 on item colours: the client does not check it.", initial: "1", choices: [new("1", "Plain"), new("2", "Mat"), new("3", "Glossy")]),
+        U8("field15", "Premium only", "Whether the shop offers the colour for premium avatars only.", choices: YesNo))
     {
         MapKey = Key(FieldType.U16, "The table files the colour under this key instead of its id."),
         IdField = "id",
