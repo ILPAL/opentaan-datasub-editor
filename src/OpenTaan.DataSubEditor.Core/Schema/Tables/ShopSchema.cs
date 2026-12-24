@@ -24,9 +24,9 @@ internal static class ShopSchema
         U32("givenGold", "Given gold", "Gold the buyer gets at once. In the client's table only cash rows give any."),
         U8("currency", "Currency", "What the row is paid in.", choices: [new("0", "Gold"), new("1", "Cash"), new("2", "League money")]),
         U32("price", "Price"),
-        U8("field30", hint: "Its meaning is not known. Its values look like leftover memory, so it is best left as it is."),
+        U8("field30", hint: $"{Unused} Its values look like leftover memory."),
         Text("field34", "Product code", "The code of the product at the old payment service. Gold rows have none."),
-        U8(OfferedMark, hint: "In the client's table it is 1 on every offered row and 0 on the rest, so change it together with Offered.", initial: "1"),
+        U8(OfferedMark, "On sale", "Whether the client counts the row as on sale when it buys what the character in the shop wears. In the client's table it is 1 on every offered row and 0 on the rest, so change it together with Offered.", initial: "1", choices: YesNo),
         new EditorFieldPart(new FieldDef(Offered, FieldType.U8, "Offered", "Whether the stock offers the row. One that is not offered stays in the table for what was bought with it before.")
         {
             Choices = YesNo,
@@ -45,12 +45,19 @@ internal static class ShopSchema
         "Stock",
         "Stock",
         U32(Id, "Stock id"),
-        U16("field18", hint: "Its meaning is not known. In the client's table it is 10 on worn items, 11 on bingo cards and 1 on the rest.", initial: "10"),
+        U16("field18", "Kind", "The client only looks for 11, a bingo card: it has its own picture and cannot be a gift.", initial: "10", choices: [new("1", "Other item"), new("10", "Worn item"), new("11", "Bingo card")]),
         Text("field1C", "Name", "The name the shop shows."),
         Text("field20", "Resource", "The name of its picture, for a stock that has one of its own."),
         LongText("field24", "Description", "What the shop says about it."),
         U16("minimumLevel", "Minimum level", "The lowest level a character may buy it at.", initial: "1"),
-        U8("field2A", hint: "Its meaning is not known. It is 1 or 2 on a few stocks, so it may be a mark such as \"new\" or \"hot\"."),
+        U8("field2A", "Marks", "The marks the shop shows. Add them up for more than one: 3 is new and hot. New, hot and event stocks are on the front page. Event and PC room stocks cannot be gifts.", choices:
+        [
+            new("0", "None"),
+            new("1", "New"),
+            new("2", "Hot"),
+            new("8", "Event"),
+            new("16", "PC room only"),
+        ]),
         new ListPart(Row))
     {
         ClassName = "StockDef",
