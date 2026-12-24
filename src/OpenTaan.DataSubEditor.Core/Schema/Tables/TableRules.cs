@@ -5,11 +5,14 @@ using OpenTaan.DataSubEditor.Core.Validation;
 namespace OpenTaan.DataSubEditor.Core.Schema.Tables;
 
 /// <summary>
-/// Checks of single tables. All are warnings: each is something the client's own tables never do, or that cannot be
-/// what was meant, and none stops the file from being written.
+/// Checks of single tables. Nearly all are warnings: each is something the client's own tables never do, or that cannot
+/// be what was meant, and does not stop the file from being written. An error is what would make the client go wrong.
 /// </summary>
 internal static partial class TableRules
 {
+    /// <summary>The client keeps one list of weapons for each category, and does not check that there is one.</summary>
+    private const int LastWeaponCategory = 3;
+
     private static readonly string[] ColorFields = ["field46", "field48", "field4A"];
 
     public static void Items(ValidationRun run)
@@ -88,6 +91,11 @@ internal static partial class TableRules
     {
         foreach (var weapon in run.All(WeaponSchema.Weapon))
         {
+            if (weapon.FindField(WeaponSchema.Category) is { } category && Number(category) > LastWeaponCategory)
+            {
+                run.Error($"{category.Label} must be 0 to {LastWeaponCategory}: the client writes over other memory for a higher one", weapon, category);
+            }
+
             InOrder(run, weapon, "optionGateMin", "optionGateMax");
             var missiles = weapon.Children.Where(child => child.Element == WeaponSchema.Missile).Select(missile => Number(missile.FindField("id"))).ToHashSet();
             foreach (var fire in weapon.Children.Where(child => child.Element == WeaponSchema.Shot).SelectMany(shot => shot.Children))

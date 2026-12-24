@@ -81,6 +81,27 @@ public class ValidationTests
         Assert.Equal(warns, document.Validate().Any(problem => problem.Message.StartsWith("The client fills in", StringComparison.Ordinal)));
     }
 
+    [Theory]
+    [InlineData("3", false)]
+    [InlineData("4", true)]
+    [InlineData("0xFF", true)]
+    public void A_weapon_category_the_client_has_no_list_for_is_an_error_and_stops_the_save(string category, bool isError)
+    {
+        var document = Samples.Document(Samples.Table("data05.0m"));
+        var weapon = document.First("Weapon");
+        document.Set(weapon, "category", category);
+
+        Assert.Equal(isError, document.Validate().Any(problem => problem.IsError && problem.Node == weapon && problem.Field?.Key == "category"));
+        if (isError)
+        {
+            Assert.Throws<InvalidOperationException>(document.Encode);
+        }
+        else
+        {
+            document.Encode();
+        }
+    }
+
     [Fact]
     public void A_bingo_card_is_checked_against_its_grid_and_its_materials()
     {

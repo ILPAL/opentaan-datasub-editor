@@ -5,6 +5,8 @@ namespace OpenTaan.DataSubEditor.Core.Schema.Tables;
 /// <summary><c>data05.0m</c>: the weapons, how they fire and what their missiles do.</summary>
 internal static class WeaponSchema
 {
+    public const string Category = "category";
+
     private const string Leftover = "The client's table has leftover memory here on shots without a perfect shot.";
 
     public static readonly ElementDef Bonus = new(
@@ -143,7 +145,13 @@ internal static class WeaponSchema
         Text("name", "Name"),
         Text("resource", "Resource"),
         U16("id", "Weapon id"),
-        U8("category", "Category", "0 on ordinary weapons."),
+        U8(Category, "Category", "What kind of weapon it is. The window to choose a weapon offers only 0 and 1.", choices:
+        [
+            new("0", "Normal"),
+            new("1", "Random"),
+            new("2", "Boss"),
+            new("3", "Item weapon"),
+        ]),
         U32("field14", "Maximum HP", Unused, initial: "1000"),
         F32("field18", "Damage taken", "What the damage to a character who holds the weapon is multiplied by, so a lower number is a better defence.", initial: "1"),
         U32("field1C", "Move distance", "How far the character can walk in a turn.", initial: "5000"),
