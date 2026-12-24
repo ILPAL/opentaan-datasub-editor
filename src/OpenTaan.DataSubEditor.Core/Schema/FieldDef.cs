@@ -43,7 +43,7 @@ public sealed class FieldDef
         Default = type == FieldType.Text ? string.Empty : "0";
     }
 
-    /// <summary>The name in XML. A field whose meaning is not known is named by its offset, as the OpenTaan server does.</summary>
+    /// <summary>The name in XML. Many are named by the offset in the client's record, as the OpenTaan server does, and keep that name so that its files still load.</summary>
     public string Name { get; }
 
     public FieldType Type { get; }

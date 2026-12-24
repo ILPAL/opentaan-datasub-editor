@@ -95,5 +95,5 @@ public static class XmlDocuments
 
     private static string Explanation(TableDef table) =>
         $" {table.Title}: {table.Description} Every field of every record is here, so it converts back to the client's {table.FileName}."
-        + " A field named by an offset is one whose meaning is not known. ";
+        + " A field named by an offset keeps that name so that older files still load; the editor says what it means. ";
 }
