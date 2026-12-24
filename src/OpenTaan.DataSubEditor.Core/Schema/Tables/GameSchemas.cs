@@ -244,7 +244,7 @@ internal static class BingoSchema
         }),
         U32("weight", "Weight", "How likely it is, against the other rewards of the card.", initial: "1"),
         U32("quantity", "Quantity", "How many of the item it gives.", initial: "1"),
-        Ref("variant1", FieldType.U32, RefKind.Color, "Colour 1", "An id of data04.0m, or 0. The client's table also has 4294967295, whose meaning is not confirmed."),
+        Ref("variant1", FieldType.U32, RefKind.Color, "Colour 1", "An id of data04.0m, or 0. 4294967295 is no colour: the client finds none and draws the default one."),
         Ref("variant2", FieldType.U32, RefKind.Color, "Colour 2", "An id of data04.0m, or 0."),
         Ref("variant3", FieldType.U32, RefKind.Color, "Colour 3", "An id of data04.0m, or 0."),
         U16("days", "Days", "The days the item lasts, or 0."),
