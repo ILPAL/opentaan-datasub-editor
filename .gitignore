@@ -1,0 +1,21 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Game files: the client's DataSub tables, and anything made from them, belong to the game and are
+# never committed. Put them in tests/OpenTaan.DataSubEditor.Core.Tests/fixtures/ to run every test.
+*.0m
+*.0m.bak
+tests/OpenTaan.DataSubEditor.Core.Tests/fixtures/*
+
+# IDE settings
+.idea/
