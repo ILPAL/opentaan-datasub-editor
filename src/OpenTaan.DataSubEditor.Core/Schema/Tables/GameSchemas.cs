@@ -9,12 +9,28 @@ internal static class DropSchema
         "Item",
         "Game item",
         U16("itemId", "Game item id"),
-        U16("field0A"),
-        U16("field0C"),
-        U32("field10"),
+        U16("field0A", "Effect", "What the item does to a shot. Extra shots also go by the item's id: 1 adds one and 2 adds two.", choices:
+        [
+            new("1", "Extra shots"),
+            new("2", "Triple spread"),
+            new("3", "More damage"),
+            new("4", "Other weapon"),
+            new("5", "Power or special shot"),
+            new("6", "Guided"),
+        ]),
+        U16("field0C", "Group", "How many items of a group count for one shot: 3 of group 0, 1 of group 1, 4 of group 2, and 1 of groups 3, 4 and 5. Other groups are not safe.", choices:
+        [
+            new("0", "Extra shots"),
+            new("1", "Spread"),
+            new("2", "Damage"),
+            new("3", "Other weapon"),
+            new("4", "Power or special shot"),
+            new("5", "Guided"),
+        ]),
+        U32("field10", "Order", "Which items count first when a group has too many: the lowest numbers do."),
         Text("field14", "Resource", "The name of the item's resource."),
-        U32("field18"),
-        U32("field1C"))
+        U32("field18", hint: $"{Unused} How many shots an item adds is fixed in its code."),
+        U32("field1C", "Weapon", "The id of the weapon in data05.0m that effect 4 fires with. The client uses it for no other effect."))
     {
         ClassName = "GameItemDef",
         MapKey = Key(FieldType.U16, "The table files the item under this key instead of its id."),
