@@ -169,7 +169,7 @@ internal static class OptionSchema
         "Ability",
         "Ability",
         Ref("type", FieldType.U8, RefKind.OptionType, "Option type"),
-        U8("field09", hint: $"{Unused} It writes 0 for types under 100 and 1 for the rest."),
+        U8("field09", "Bonus option", $"{Unused} It writes 0 for option types under 100 and 1 for the rest.", choices: YesNo),
         F32("value", "Value"))
     {
         ClassName = "IoAbility",
