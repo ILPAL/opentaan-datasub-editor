@@ -89,7 +89,16 @@ internal static class MapSchema
             U8("power", "Power map", "Whether the \"power\" random entry includes it.", choices: YesNo),
             LongText("description1", "Description"),
             LongText("description2", "Second description"),
-            U8("field30"),
+            U8("field30", "Badge", "The badge on the map's picture. Any other number shows a wrong part of the badge's picture.", choices:
+            [
+                new("0", "None"),
+                new("5", "1 star"),
+                new("10", "2 stars"),
+                new("15", "3 stars"),
+                new("20", "4 stars"),
+                new("110", "Plus, first"),
+                new("120", "Plus, second"),
+            ]),
             .. Enumerable.Range(0, ChannelModes).Select(mode => U8(
                 $"mode{mode}",
                 $"Mode {mode}",
@@ -160,7 +169,7 @@ internal static class OptionSchema
         "Ability",
         "Ability",
         Ref("type", FieldType.U8, RefKind.OptionType, "Option type"),
-        U8("field09"),
+        U8("field09", hint: $"{Unused} It writes 0 for types under 100 and 1 for the rest."),
         F32("value", "Value"))
     {
         ClassName = "IoAbility",
@@ -257,11 +266,11 @@ internal static class BingoSchema
         "Bingo card",
         U32("id", "Card id", "A shop row that sells the card names it by this id."),
         Text("title", "Title"),
-        U8("field10", initial: "1"),
+        U8("field10", hint: $"{Unused} It is 1 on every card of the client's table.", initial: "1"),
         U8("gridSize", "Grid size", "How many cells wide and high the card is.", initial: "3"),
         U8("requiredLines", "Required lines", "How many full lines complete it.", initial: "1"),
         Text("texture", "Picture", "The name of its picture."),
-        U8("field18"),
+        U8("field18", "Gender", "Whose shop lists the card.", choices: Genders),
         new InlinePart(Items),
         new InlinePart(Cells),
         new InlinePart(Rewards))
