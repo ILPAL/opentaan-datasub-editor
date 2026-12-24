@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Avalonia desktop editor (Windows, macOS, Linux). Everything about the files and their tables is in
+    OpenTaan.DataSubEditor.Core; this project is only the user interface.
+  -->
+  <PropertyGroup>
+    <AssemblyName>OpenTaanDataSubEditor</AssemblyName>
+    <RootNamespace>OpenTaan.DataSubEditor.Editor</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenTaan.DataSubEditor.Core\OpenTaan.DataSubEditor.Core.csproj" />
+  </ItemGroup>
+
+</Project>
