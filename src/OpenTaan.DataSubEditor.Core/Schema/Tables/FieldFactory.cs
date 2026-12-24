@@ -1,9 +1,14 @@
 namespace OpenTaan.DataSubEditor.Core.Schema.Tables;
 
-/// <summary>Short names for the fields of the schemas. A field without a label is one whose meaning is not known.</summary>
+/// <summary>Short names for the fields of the schemas. A field without a label is one whose meaning nothing in the client tells.</summary>
 internal static class FieldFactory
 {
+    /// <summary>The hint of a field that nothing in the client reads but the code that loads and saves the table.</summary>
+    public const string Unused = "The client loads it but never uses it.";
+
     public static readonly IReadOnlyList<Choice> YesNo = [new("0", "No"), new("1", "Yes")];
+
+    public static readonly IReadOnlyList<Choice> Genders = [new("0", "Everyone"), new("1", "Men"), new("2", "Women")];
 
     public static FieldPart U8(string name, string? label = null, string? hint = null, string initial = "0", IReadOnlyList<Choice>? choices = null) =>
         Of(name, FieldType.U8, label, hint, initial, choices);

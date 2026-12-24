@@ -53,7 +53,7 @@ internal static class ItemSchema
         Text("field0C", "Resource", "The name of the resource the piece is drawn with."),
         Text("field10", "Colour resource 1", "The colour of the piece, by its resource name in data04.0m."),
         Text("field14", "Colour resource 2", "The second colour of the piece."),
-        Text("field18"))
+        Text("field18", "Colour resource 3", "The third colour of the piece."))
     {
         ClassName = "ItemCostumeData",
         TitleField = "field0C",
@@ -65,22 +65,31 @@ internal static class ItemSchema
         Hint = "Free-form data the client reads by name, such as the experience and gold bonuses of an item.",
     };
 
+    private static readonly IReadOnlyList<Choice> Categories =
+    [
+        new("0", "Not worn"),
+        new("1", "Normal avatar"),
+        new("2", "Premium avatar"),
+        new("3", "Accessory"),
+        new("4", "Default avatar"),
+    ];
+
     private static readonly Part[] ItemParts =
     [
         U32("id", "Item id"),
         Text("name", "Name", "The name the client shows. Some items have none."),
-        U8("field10", hint: "Its meaning is not known. In the client's table it is mostly 1 on items sold for gold, 2 on items sold for cash, 3 on jewellery, 4 on costumes and starting parts, and 0 on items that are not worn."),
+        U8("field10", "Category", "Whether the item is worn, and as what. Wearing enough pieces of category 1 or 2 also gives option set 1 or 2 of data08.0m.", choices: Categories),
         U16("type", "Type", "What kind of item it is. The client decides by it what the item does.", choices: Types),
-        U32("field14"),
-        U32("field18"),
-        U16("field1C", hint: "Its meaning is not confirmed. It is 5000 on bingo materials and 1 on everything else, so it looks like the most one slot holds.", initial: "1"),
-        U8("field1E"),
-        U8("field1F"),
+        U32("field14", hint: Unused),
+        U32("field18", "Selling price", "The gold the client says a character gets for selling the item, when it never expires."),
+        U16("field1C", hint: $"{Unused} It is 5000 on bingo materials and 1 on everything else, so it may be the most one slot holds.", initial: "1"),
+        U8("field1E", hint: $"{Unused} Its values look like leftover memory."),
+        U8("field1F", "Gender", "Who can wear the item.", choices: Genders),
         Text("field20", "Resource", "The name of the resource the item is drawn with."),
         LongText("field30", "Description", "What the client says about the item."),
         U32("soulPoints", "Soul points", "The soul points using the item adds."),
-        U32("field28"),
-        Text("field2C"),
+        U32("field28", hint: Unused),
+        Text("field2C", hint: Unused),
         new ListPart(OptionGroup),
         new TreePart(Tree),
     ];
