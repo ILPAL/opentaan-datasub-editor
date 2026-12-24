@@ -10,9 +10,9 @@ internal static class WeaponSchema
     public static readonly ElementDef Bonus = new(
         "Bonus",
         "Bonus condition",
-        U8("type", "Condition type"),
-        F32("param1", "Threshold", "What the condition compares with, such as a distance."),
-        F32("param2", "Second parameter"),
+        U8("type", "Condition type", "When the shot does more damage.", choices: [new("0", "Own HP low"), new("1", "Target stunned")]),
+        F32("param1", "Threshold", "For type 0, the HP of the shooter at which the condition holds, and below. Type 1 does not use it."),
+        F32("param2", "Second parameter", Unused),
         F32("multiplier", "Damage multiplier", "What the damage is multiplied by when the condition holds.", initial: "1"))
     {
         ClassName = "BonusCondition",
@@ -71,9 +71,9 @@ internal static class WeaponSchema
     public static readonly ElementDef Effect = new(
         "Effect",
         "Weapon effect",
-        U8("type", "Effect type"),
-        F32("param1", "First parameter"),
-        F32("param2", "Second parameter"),
+        U8("type", "Effect type", "What the effect does. The client ignores any other type.", choices: [new("0", "Slow"), new("1", "Stun"), new("2", "Poison")]),
+        F32("param1", "Strength", "Slow: what the walking distance is multiplied by, so 0.5 is half and 0 is no walking. Poison: the HP lost each turn, 25 at most; the client takes it only from the enemies of a mission. Stun: only changes the picture, by whether it is 0."),
+        F32("param2", "Second parameter", Unused),
         U16("turns", "Turns", "How many turns it lasts."),
         U16("ownTurns", "Own turns", "How many of the character's own turns it lasts."))
     {
@@ -92,7 +92,7 @@ internal static class WeaponSchema
         Summary = ["time", "ratio"],
     };
 
-    public static readonly ElementDef TimeRatio = new("TimeRatio", "Damage by flight time", U8("type", "Curve type"), new ListPart(RatioPoint))
+    public static readonly ElementDef TimeRatio = new("TimeRatio", "Damage by flight time", U8("type", "Curve type", "How the damage gets from one point to the next.", choices: [new("0", "At once"), new("1", "Gradually")]), new ListPart(RatioPoint))
     {
         ClassName = "TimeDamageRatio",
         Hint = "How the damage changes with the time the missile flies.",
