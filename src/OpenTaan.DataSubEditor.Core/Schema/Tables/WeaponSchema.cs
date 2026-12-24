@@ -28,10 +28,10 @@ internal static class WeaponSchema
         U32("field0C", initial: "700"),
         F32("field10"),
         F32("field14"),
-        U32("field18"),
+        F32("field18"),
         U8("field1C"),
         F32("field20"),
-        U32("field24"))
+        F32("field24"))
     {
         ClassName = "MissileFire",
         Summary = ["commandType", "missileTypeId", "field0C"],
@@ -62,7 +62,7 @@ internal static class WeaponSchema
         "Weapon effect",
         U8("type", "Effect type"),
         F32("param1", "First parameter"),
-        U32("param2", "Second parameter"),
+        F32("param2", "Second parameter"),
         U16("turns", "Turns", "How many turns it lasts."),
         U16("ownTurns", "Own turns", "How many of the character's own turns it lasts."))
     {

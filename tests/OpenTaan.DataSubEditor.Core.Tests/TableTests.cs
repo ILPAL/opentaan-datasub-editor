@@ -92,6 +92,19 @@ public class TableTests
         }
     }
 
+    [Theory]
+    [InlineData("Fire", "field18")]
+    [InlineData("Fire", "field24")]
+    [InlineData("Effect", "param2")]
+    public void The_weapon_numbers_the_client_reads_as_fractions_are_stored_as_fractions(string element, string name)
+    {
+        var field = Elements(Samples.Table("data05.0m").Root).First(candidate => candidate.Name == element).FindField(name)!;
+
+        Assert.True(field.TryParse("1.5", out var bits));
+        Assert.Equal(0x3FC00000u, bits);
+        Assert.Equal("0", field.Format(0));
+    }
+
     [Fact]
     public void An_object_two_records_share_stays_one_until_one_of_them_changes()
     {
