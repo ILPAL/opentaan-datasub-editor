@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OpenTaan.DataSubEditor.Editor.ViewModels"
+             x:Class="OpenTaan.DataSubEditor.Editor.Views.ChangesPane"
+             x:DataType="vm:DocumentViewModel">
+
+  <DockPanel Margin="16">
+    <Border DockPanel.Dock="Top" IsVisible="{Binding HasNoChanges}" BorderBrush="{StaticResource InputBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="28">
+      <StackPanel Spacing="6">
+        <TextBlock Text="No changes yet" FontWeight="SemiBold" />
+        <TextBlock Classes="muted" TextWrapping="Wrap" Text="Edits you make appear here. They are written and encrypted again only when you save." />
+      </StackPanel>
+    </Border>
+
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" IsVisible="{Binding HasChanges}" Margin="0,0,0,10">
+      <TextBlock Classes="muted small" VerticalAlignment="Center" Text="{Binding ChangeLabel}" />
+      <Button Grid.Column="1" Classes="danger" Content="Discard all changes" Command="{Binding DiscardAllChangesCommand}"
+              ToolTip.Tip="Revert everything since the last save (Undo brings it back)" />
+    </Grid>
+
+    <ListBox Classes="plain" ItemsSource="{Binding Changes}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:ChangeItemViewModel">
+          <Border Classes="card" Padding="16,14" Margin="0,0,0,10">
+            <StackPanel Spacing="10">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <StackPanel Spacing="2">
+                  <Button Classes="link" Command="{Binding GoCommand}" ToolTip.Tip="Show the record">
+                    <TextBlock Classes="mono small" Text="{Binding Path}" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                  </Button>
+                  <TextBlock Classes="faint" FontSize="11" Text="{Binding Kind}" />
+                </StackPanel>
+                <Button Grid.Column="1" Height="28" Padding="10,0" FontSize="12" Background="Transparent" Content="Revert" Command="{Binding RevertCommand}" />
+              </Grid>
+              <StackPanel Spacing="2">
+                <Border IsVisible="{Binding HasRemovedLine}" Background="{StaticResource DiffRemovedBgBrush}" CornerRadius="4" Padding="10,4">
+                  <TextBlock Classes="mono" Foreground="{StaticResource ErrorSoftBrush}" Text="{Binding RemovedLine, StringFormat='−  {0}', Mode=OneWay}" TextWrapping="Wrap" />
+                </Border>
+                <Border IsVisible="{Binding HasAddedLine}" Background="{StaticResource DiffAddedBgBrush}" CornerRadius="4" Padding="10,4">
+                  <TextBlock Classes="mono" Foreground="{StaticResource DiffAddedTextBrush}" Text="{Binding AddedLine, StringFormat='+  {0}', Mode=OneWay}" TextWrapping="Wrap" />
+                </Border>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

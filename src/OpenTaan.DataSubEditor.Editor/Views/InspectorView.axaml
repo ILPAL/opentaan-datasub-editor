@@ -1,0 +1,196 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OpenTaan.DataSubEditor.Editor.ViewModels"
+             x:Class="OpenTaan.DataSubEditor.Editor.Views.InspectorView"
+             x:DataType="vm:InspectorViewModel">
+
+  <Panel>
+    <TextBlock Classes="muted" Text="Select a record to edit it." IsVisible="{Binding HasNoSelection}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+    <DockPanel IsVisible="{Binding HasSelection}">
+      <!-- What can be done with the record -->
+      <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="16" IsVisible="{Binding HasActions}">
+        <Button Command="{Binding ToggleListedCommand}" Content="{Binding ListedLabel}" IsVisible="{Binding CanToggleListed}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                ToolTip.Tip="Moves the stock between the listed and the unlisted ones, and offers its rows or takes them back" />
+        <Grid ColumnDefinitions="*,*,Auto,Auto" ColumnSpacing="8">
+          <Button Command="{Binding DuplicateCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" ToolTip.Tip="Copy it, with the next free id (Ctrl/Cmd+D)">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Classes="icon" Data="{StaticResource IconCopy}" />
+              <TextBlock Text="Duplicate" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="1" Classes="danger" Command="{Binding DeleteCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Classes="icon" Data="{StaticResource IconTrash}" />
+              <TextBlock Text="Delete" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="2" Classes="icon" Command="{Binding MoveUpCommand}" ToolTip.Tip="Move up" AutomationProperties.Name="Move up">
+            <Path Classes="icon" Data="{StaticResource IconArrowUp}" />
+          </Button>
+          <Button Grid.Column="3" Classes="icon" Command="{Binding MoveDownCommand}" ToolTip.Tip="Move down" AutomationProperties.Name="Move down">
+            <Path Classes="icon" Data="{StaticResource IconArrowDown}" />
+          </Button>
+        </Grid>
+      </StackPanel>
+
+      <ScrollViewer x:Name="Scroller">
+        <StackPanel Spacing="20" Margin="16">
+          <!-- The record -->
+          <StackPanel Spacing="6">
+            <TextBlock Classes="section" Text="SELECTED RECORD" />
+            <TextBlock Classes="mono tag" FontSize="15" FontWeight="Medium" Text="{Binding Label}" TextWrapping="Wrap" />
+            <TextBlock Classes="mono str" Text="{Binding Title}" IsVisible="{Binding HasTitle}" TextWrapping="Wrap" />
+            <TextBlock Classes="mono small muted" Text="{Binding Path}" TextWrapping="Wrap" />
+            <TextBlock Classes="faint small" Text="{Binding Hint}" IsVisible="{Binding HasHint}" TextWrapping="Wrap" />
+            <TextBlock Classes="warning" Text="{Binding Problems}" IsVisible="{Binding HasProblems}" TextWrapping="Wrap" />
+          </StackPanel>
+
+          <!-- Free-form nodes of an item's data tree -->
+          <StackPanel Spacing="14" IsVisible="{Binding IsFreeForm}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="subhead" Text="Element name" />
+              <TextBox Classes="mono" Text="{Binding Name}" AutomationProperties.Name="Element name" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock Classes="subhead" Text="Text" />
+              <TextBox Classes="mono" Text="{Binding Text}" PlaceholderText="(empty)" AutomationProperties.Name="Text" />
+            </StackPanel>
+            <StackPanel Spacing="8">
+              <TextBlock Classes="subhead" Text="Attributes" />
+              <ItemsControl ItemsSource="{Binding Attributes}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:AttributeViewModel">
+                    <StackPanel Spacing="4" Margin="0,0,0,8">
+                      <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="6">
+                        <TextBox Classes="mono" Classes.error="{Binding HasError}" Text="{Binding Key}" AutomationProperties.Name="Attribute name" />
+                        <TextBox Grid.Column="1" Classes="mono" Classes.changed="{Binding IsChanged}" Text="{Binding Value}" AutomationProperties.Name="Attribute value" />
+                        <Button Grid.Column="2" Classes="icon small" Command="{Binding RemoveCommand}" ToolTip.Tip="Remove attribute" AutomationProperties.Name="Remove attribute">
+                          <Path Classes="icon" Data="{StaticResource IconClose}" />
+                        </Button>
+                      </Grid>
+                      <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button Classes="dashed" HorizontalAlignment="Stretch" Command="{Binding AddAttributeCommand}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Path Classes="icon" Data="{StaticResource IconPlus}" />
+                  <TextBlock Text="Add attribute" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Values -->
+          <ItemsControl x:Name="FieldList" ItemsSource="{Binding Fields}" IsVisible="{Binding Fields.Count}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="14" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FieldViewModel">
+                <StackPanel Spacing="6">
+                  <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="6">
+                    <TextBlock Classes="attr" FontWeight="Medium" Text="{Binding Label}" VerticalAlignment="Center" />
+                    <Border Grid.Column="1" Background="Transparent" IsVisible="{Binding HasHint}" ToolTip.Tip="{Binding Hint}" ToolTip.ShowDelay="100">
+                      <Path Classes="icon" Data="{StaticResource IconInfo}" Stroke="{StaticResource TextFaintBrush}" RenderTransform="scale(0.8)" />
+                    </Border>
+                    <TextBlock Grid.Column="2" Classes="mono faint" FontSize="11" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="Its name in XML" />
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsChanged}">
+                      <TextBlock Classes="muted" FontSize="11.5" MaxWidth="110" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding Before}"
+                                 IsVisible="{Binding Before, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Before, StringFormat='was {0}', Mode=OneWay}" />
+                      <Button Classes="link" FontSize="11.5" Content="Revert" Command="{Binding RevertCommand}" />
+                    </StackPanel>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                    <TextBox Classes="mono" Classes.changed="{Binding IsChanged}" Classes.error="{Binding HasError}" Text="{Binding Value}"
+                             AcceptsReturn="{Binding AcceptsReturn}" NewLine="{Binding NewLine}" MinHeight="{Binding MinHeight}" TextWrapping="Wrap" MaxHeight="220"
+                             AutomationProperties.Name="{Binding Label}" />
+                    <ComboBox Grid.Column="1" Width="150" IsVisible="{Binding HasChoices}" ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedChoice}" PlaceholderText="(not known)"
+                              AutomationProperties.Name="Known values">
+                      <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ChoiceItem">
+                          <TextBlock Text="{Binding Label}" />
+                        </DataTemplate>
+                      </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Grid.Column="2" Classes="icon" Height="34" IsVisible="{Binding IsReference}" ToolTip.Tip="Pick by name" AutomationProperties.Name="Pick by name">
+                      <Path Classes="icon" Data="{StaticResource IconSearch}" />
+                      <Button.Flyout>
+                        <Flyout Placement="LeftEdgeAlignedTop" Opened="OnPickerOpened">
+                          <StackPanel Width="340" Spacing="8">
+                            <TextBox Classes="mono" Text="{Binding PickText}" PlaceholderText="Find by name or id" AutomationProperties.Name="Find by name or id" />
+                            <ListBox Height="320" ItemsSource="{Binding Picks}" Tapped="OnPicked" KeyDown="OnPickerKeyDown" AutomationProperties.Name="What it can name">
+                              <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PickItem">
+                                  <Grid ColumnDefinitions="64,*" Background="Transparent">
+                                    <TextBlock Classes="mono faint" Text="{Binding Id}" />
+                                    <TextBlock Grid.Column="1" Classes="mono str" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                  </Grid>
+                                </DataTemplate>
+                              </ListBox.ItemTemplate>
+                            </ListBox>
+                          </StackPanel>
+                        </Flyout>
+                      </Button.Flyout>
+                    </Button>
+                  </Grid>
+
+                  <Button Classes="link" IsVisible="{Binding HasReferenceName}" Command="{Binding GoToReferenceCommand}" ToolTip.Tip="Open it in its own table">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                      <Path Classes="icon" Data="{StaticResource IconGoTo}" RenderTransform="scale(0.8)" />
+                      <TextBlock FontSize="12" Text="{Binding ReferenceName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                  <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
+                  <TextBlock Classes="warning" Text="{Binding Warning}" IsVisible="{Binding HasWarning}" TextWrapping="Wrap" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- What it holds -->
+          <StackPanel Spacing="8" IsVisible="{Binding CanHoldChildren}">
+            <TextBlock Classes="subhead" Text="{Binding ChildrenHeader}" />
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" ClipToBounds="True" IsVisible="{Binding HasChildren}">
+              <ListBox Classes="plain" MaxHeight="300" ItemsSource="{Binding Children}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ChildViewModel">
+                    <Button Classes="row" CornerRadius="0" Padding="10,6" Command="{Binding GoCommand}">
+                      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <TextBlock Classes="mono tag" FontSize="12" Text="{Binding Label}" />
+                        <TextBlock Grid.Column="1" Classes="mono muted" FontSize="12" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                        <Ellipse Grid.Column="2" Classes="dot" IsVisible="{Binding IsChanged}" />
+                      </Grid>
+                    </Button>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Border>
+            <ItemsControl ItemsSource="{Binding AddOptions}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="6" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:AddOption">
+                  <Button Classes="dashed" HorizontalAlignment="Stretch" Command="{Binding AddCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <Path Classes="icon" Data="{StaticResource IconPlus}" />
+                      <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+  </Panel>
+</UserControl>

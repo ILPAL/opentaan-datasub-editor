@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The same core as the editor, for scripts. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>opentaan-datasub</AssemblyName>
+    <RootNamespace>OpenTaan.DataSubEditor.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenTaan.DataSubEditor.Core\OpenTaan.DataSubEditor.Core.csproj" />
+  </ItemGroup>
+
+</Project>
